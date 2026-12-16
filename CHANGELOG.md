@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/david-grosskost/suitecrm-ext-pwa/compare/v0.1.0...v0.1.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** update suitecrm-devkit to 0.39 ([#12](https://github.com/david-grosskost/suitecrm-ext-pwa/issues/12)) ([2eb3614](https://github.com/david-grosskost/suitecrm-ext-pwa/commit/2eb36145e88717b368dc827660b5af10a23363eb))
+
 ## 0.1.0 (2026-11-14)
 
 
