@@ -15,7 +15,10 @@ const MANIFEST_URL = 'legacy/index.php?entryPoint=pwaManifest';
 const ICON_URL = 'legacy/index.php?entryPoint=pwaIcon';
 const WORKER_URL = 'legacy/index.php?entryPoint=pwaWorker';
 // Colour of the SuiteCRM 8 header, as in the manifest (Manifest::THEME_COLOR).
+// The custom-theme extension, when it is installed, gives the client's own in a
+// CSS variable of the page.
 const THEME_COLOR = '#534d64';
+const CLIENT_COLOR = '--st-header-from';
 
 /** The <link rel="…"> of the page, created if missing, pointing to href. */
 const setLink = (rel: string, href: string): void => {
@@ -39,6 +42,28 @@ const setMeta = (name: string, content: string): void => {
     meta.content = content;
 };
 
+/**
+ * The colour around the application (status bar of a phone, title bar of a
+ * window): the client's header, SuiteCRM's without custom-theme.
+ *
+ * That extension writes its variables on the root of the page after the start,
+ * and again when the user turns to dark or light: the browser tells when the
+ * root changes, nothing is asked in a loop.
+ */
+const followHeaderColour = (): void => {
+    let shown = '';
+    const show = (): void => {
+        const client = getComputedStyle(document.documentElement).getPropertyValue(CLIENT_COLOR).trim();
+        const colour = /^#[0-9a-f]{6}$/i.test(client) ? client : THEME_COLOR;
+        if (colour !== shown) {
+            shown = colour;
+            setMeta('theme-color', colour);
+        }
+    };
+    show();
+    new MutationObserver(show).observe(document.documentElement, {attributes: true});
+};
+
 @NgModule({
     declarations: [],
     imports: [CommonModule],
@@ -50,7 +75,7 @@ export class ExtensionModule {
     constructor() {
         setLink('manifest', MANIFEST_URL);
         setLink('apple-touch-icon', ICON_URL);
-        setMeta('theme-color', THEME_COLOR);
+        followHeaderColour();
 
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register(WORKER_URL, {scope: './'})

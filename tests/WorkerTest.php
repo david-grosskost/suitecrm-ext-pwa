@@ -47,4 +47,16 @@ final class WorkerTest extends TestCase
         self::assertStringContainsString('Réessayer', $page);
         self::assertStringContainsString(json_encode($page, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), Worker::script());
     }
+
+    public function testTheOfflinePageTakesTheColourOfTheClient(): void
+    {
+        self::assertStringContainsString('content="#ffd400"', Worker::offlinePage('#ffd400'));
+        self::assertStringContainsString('background:#ffd400;color:#000;', Worker::offlinePage('#ffd400'));
+        self::assertStringContainsString('content=\\"#ffd400\\"', Worker::script('#ffd400'));
+    }
+
+    public function testAColourThatIsNotOneNeverReachesTheOfflinePage(): void
+    {
+        self::assertSame(Worker::offlinePage(), Worker::offlinePage('red;}</style><script>'));
+    }
 }
