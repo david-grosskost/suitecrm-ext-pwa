@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/david-grosskost/suitecrm-ext-pwa/compare/v0.1.1...v0.1.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* give the phone the colour of the client ([#19](https://github.com/david-grosskost/suitecrm-ext-pwa/issues/19)) ([e2dc7cd](https://github.com/david-grosskost/suitecrm-ext-pwa/commit/e2dc7cd36119f0eb56d5f9f29914bb153f112cc4))
+
 ## [0.1.1](https://github.com/david-grosskost/suitecrm-ext-pwa/compare/v0.1.0...v0.1.1) (2026-12-16)
 
 
