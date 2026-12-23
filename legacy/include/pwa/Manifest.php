@@ -43,10 +43,11 @@ final class Manifest
 
     /**
      * @param array{version: string, size: int, custom: bool} $icon The icon in use (Icon::current())
+     * @param string $themeColour The colour of the header (ClientColour)
      *
      * @return array{id: string, lang: string, dir: string, name: string, short_name: string, start_url: string, scope: string, display: string, background_color: string, theme_color: string, icons: list<array{src: string, sizes: string, type: string, purpose: string}>}
      */
-    public static function build(string $name, array $icon): array
+    public static function build(string $name, array $icon, string $themeColour = self::THEME_COLOR): array
     {
         $src = 'index.php?entryPoint=pwaIcon&v=' . rawurlencode($icon['version']);
         $sizes = "{$icon['size']}x{$icon['size']}";
@@ -67,7 +68,7 @@ final class Manifest
             'scope' => '../',
             'display' => 'standalone',
             'background_color' => self::BACKGROUND_COLOR,
-            'theme_color' => self::THEME_COLOR,
+            'theme_color' => $themeColour,
             'icons' => $icons,
         ];
     }

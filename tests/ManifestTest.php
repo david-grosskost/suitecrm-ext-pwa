@@ -57,6 +57,11 @@ final class ManifestTest extends TestCase
         self::assertSame(Manifest::THEME_COLOR, $manifest['theme_color']);
     }
 
+    public function testTheManifestTakesTheColourOfTheClient(): void
+    {
+        self::assertSame('#035c8c', Manifest::build('CRM', self::DEFAULT_ICON, '#035c8c')['theme_color']);
+    }
+
     public function testTheDefaultIconIsAlsoMaskable(): void
     {
         $icons = Manifest::build('CRM', self::DEFAULT_ICON)['icons'];

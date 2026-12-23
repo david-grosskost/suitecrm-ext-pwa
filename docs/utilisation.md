@@ -35,6 +35,11 @@ mise à jour : le navigateur relit le manifeste à l'ouverture, environ une fois
 parfois avec une confirmation. Pour les voir tout de suite, désinstaller puis réinstaller
 l'application.
 
+La **couleur** en haut de l'écran du téléphone est celle du bandeau du client quand
+l'extension `custom-theme` est installée (elle suit le mode clair ou sombre), sinon le violet
+de SuiteCRM. L'écran d'ouverture et la page « Hors connexion » la prennent une fois les
+couleurs du thème enregistrées dans l'administration.
+
 ## Données de démo
 
 Aucune.

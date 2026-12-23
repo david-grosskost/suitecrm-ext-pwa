@@ -36,10 +36,10 @@ final class Worker
         return rtrim(str_replace('\\', '/', $root), '/') . '/';
     }
 
-    public static function script(): string
+    public static function script(string $themeColour = Manifest::THEME_COLOR): string
     {
         $cache = json_encode('suitecrm-pwa-' . self::VERSION, JSON_THROW_ON_ERROR);
-        $offline = json_encode(self::offlinePage(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+        $offline = json_encode(self::offlinePage($themeColour), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
 
         return <<<JS
             // Service worker of the pwa extension (SuiteCRM 8): see Worker.php.
@@ -104,10 +104,11 @@ final class Worker
             JS;
     }
 
-    /** The page shown when the network is gone, in the colours of SuiteCRM 8. */
-    public static function offlinePage(): string
+    /** The page shown when the network is gone, in the colour of the header. */
+    public static function offlinePage(string $themeColour = Manifest::THEME_COLOR): string
     {
-        $theme = Manifest::THEME_COLOR;
+        $theme = ClientColour::checked($themeColour);
+        $text = ClientColour::textOn($theme);
         $background = Manifest::BACKGROUND_COLOR;
 
         return <<<HTML
@@ -123,7 +124,7 @@ final class Worker
             main{max-width:22rem;padding:2rem;text-align:center}
             h1{font-size:1.4rem;margin:0 0 .75rem}
             p{margin:0 0 1.5rem;line-height:1.5}
-            a{display:inline-block;padding:.6rem 1.4rem;border-radius:.3rem;background:{$theme};color:#fff;text-decoration:none}
+            a{display:inline-block;padding:.6rem 1.4rem;border-radius:.3rem;background:{$theme};color:{$text};text-decoration:none}
             </style>
             </head>
             <body>
