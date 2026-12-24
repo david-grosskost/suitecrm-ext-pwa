@@ -39,8 +39,9 @@ Entre deux essais sur une instance reconstruite : vider le site dans le navigate
 ## Publier une version
 
 Pull request relue, puis merge (squash) : release-please ouvre la pull request
-« chore(main): release x.y.z ». La merger crée le tag, la release et son paquet. Penser à la
-`version` de `config/extension.php`, affichée par SuiteCRM. suitecrm-core la récupère avec
+« chore(main): release x.y.z ». La merger crée le tag, la release et son paquet. Elle met
+aussi à jour la `version` de `config/extension.php`, affichée par SuiteCRM. suitecrm-core la
+récupère avec
 `make composer@update PACKAGES="david-grosskost/suitecrm-ext-pwa"`.
 
 Mettre à jour `README.md` et `docs/` dans la même pull request que le changement qu'ils
